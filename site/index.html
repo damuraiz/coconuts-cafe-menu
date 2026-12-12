@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coconuts Café · Phuket</title>
+<link rel="icon" href="island.svg">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="bar">
+    <span id="place"></span>
+    <label><span id="globe"></span><select id="language" aria-label="Language / Язык">
+      <option value="en">EN</option><option value="ru">RU</option>
+    </select></label>
+  </div>
+  <img width="168" height="84" src="island.svg" alt="">
+  <h1>Coconuts <i>Café</i></h1>
+</header>
+<main>
+  <nav>
+    <div id="categories"></div>
+    <button id="saved"></button>
+  </nav>
+  <div id="menu"></div>
+</main>
+<footer></footer>
+<dialog aria-labelledby="dishName">
+  <button id="close">×</button>
+  <div id="detail"></div>
+</dialog>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</html>

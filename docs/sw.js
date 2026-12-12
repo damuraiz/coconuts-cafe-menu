@@ -1,10 +1,20 @@
 // Bump for each release. Keep caches separate from other Pages projects on the same host.
 const prefix='coconuts-cafe-v'
-const cacheName=prefix+'1'
+const cacheName=prefix+'2'
 const shell=['./','index.html','app.js','menu.js','style.css','cafe.webp','house.svg','manifest.webmanifest','icon.png']
 self.addEventListener('install', e=>e.waitUntil((async()=>{
   const cache=await caches.open(cacheName)
   await cache.addAll(shell.map(path=>new Request(path,{cache:'reload'})))
+  // v2 changes only the UI. Retain photos saved for offline use in v1.
+  const oldName=prefix+'1'
+  if(await caches.has(oldName)){
+    const old=await caches.open(oldName)
+    for(const req of await old.keys()){
+      if(req.url.startsWith(self.registration.scope) && /\/(p|large)\/\d+\.webp$/.test(req.url)){
+        await cache.put(req,await old.match(req))
+      }
+    }
+  }
   await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

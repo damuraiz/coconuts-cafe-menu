@@ -1,5 +1,6 @@
 const $ = s => document.querySelector(s)
 const icons = {
+  expand:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
   info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.3',
   globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2',
   search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
@@ -13,6 +14,7 @@ const icons = {
 }
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`
 const labels = {
+  expand:['View full photo','Открыть фото целиком'],
   about:['Café info','О кафе'], all:['All','Всё'], search:['Search menu','Поиск по меню'],
   view:['Change layout','Сменить вид'], sections:['Categories','Разделы'], reset:['Clear selection','Очистить выбор'],
   close:['Close','Закрыть'], from:['from ','от '], ask:['Ask staff','Уточнить цену'],
@@ -65,7 +67,7 @@ if(Date.now()-previous.time < lifetime){
     if(dishes.get(id)?.variants[v] && Number.isInteger(n) && n>0 && n<=99) selection[key]=n
   }
 }
-const main = $('main'), panel = $('#panel'), modal = $('dialog'), query = $('#query')
+const main = $('main'), panel = $('#panel'), modal = $('#details'), query = $('#query')
 const priceText = price => price == null ? t('ask') : '฿'+price
 const qty = id => dishes.get(id).variants.reduce((n,_,v)=>n+(selection[id+'-'+v]||0),0)
 function price(dish) {
@@ -164,19 +166,41 @@ function stepper(key) {
   return `<div class="step">${button('less:'+key,t('remove'),icon('minus'))}
     <b>${selection[key]}</b>${button('more:'+key,t('add'),icon('plus'))}</div>`
 }
+const viewer=$('#viewer')
+viewer.onclick=()=>viewer.close()
+modal.addEventListener('close',()=>viewer.close())
+function viewPhoto(img,name) {
+  viewer.setAttribute('aria-label',name)
+  const close=viewer.querySelector('button')
+  close.innerHTML=icon('close')
+  close.setAttribute('aria-label',t('close'))
+  viewer.querySelector('img').src=img.src
+  viewer.showModal()
+}
 function detail(id) {
   const d=dishes.get(id)
-  show(`<div class="hero">${photo(id)}</div>
+  show(`<button class="hero" disabled aria-label="${t('expand')}">
+      ${photo(id)}<span>${icon('expand')}</span>
+    </button>
     <div class="details"><h2 id="heading">${d.names[lang]}</h2>
     ${lang?'<p>'+d.names[0]+'</p>':''}
     ${d.variants.length>1?'<p>'+t('choice')+'</p>':''}
     <div id="options"></div></div>`,'detail')
   options(id)
-  const img=$('.hero img')
-  img.loading='eager'
+  const frame=$('.hero')
+  frame.querySelector('img').loading='eager'
+  // Keep the preview in place until the matching crop is decoded.
   const large=new Image()
-  large.onload=()=>{img.src=large.src}
+  large.className='sharp'
+  large.alt=''
+  large.style.objectPosition='50% '+(photoY[id] ?? 50)+'%'
   large.src='large/'+id+'.webp'
+  large.decode().then(()=>{
+    if(!frame.isConnected || !modal.open) return
+    frame.append(large)
+    frame.onclick=()=>viewPhoto(large,d.names[lang])
+    frame.disabled=false
+  }).catch(()=>{ /* The preview also works offline without a cached large photo. */ })
 }
 function options(id) {
   const d=dishes.get(id)

@@ -1,0 +1,9 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 66">
+<g stroke="#fff8e4" stroke-width="1.55" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 60h128M20 63h104M36 60V39h72v21M31 39l9-12h18m28 0h18l9 12M50 34l22-26 22 26M50 39l22-26 22 26M55 33v27m34-27v27M67 60V43h10v17M41 45h9v9h-9zM94 45h9v9h-9zM69 26h6v7h-6zM60 34h24m-25 9v10m26-10v10m-23-10v10m20-10v10M43 30h13m-16 3h14m-16 3h13m37-6h13m-11 3h14m-11 3h13"/>
+<g id="palm">
+ <path d="M23 59Q25 35 18 18Q27 30 26 59M18 19Q6 9 2 25Q10 17 18 19Q11 17 7 34Q13 26 18 19Q20 28 15 34Q14 26 18 19Q29 16 36 28Q26 24 18 19Q27 6 38 15Q29 14 18 19Q17 6 27 2Q21 9 18 19Q15 8 4 7Q13 12 18 19Z"/>
+ <path d="M17 59l-5-7 8 4-1-8 5 9 6-8-1 8 6-2"/>
+</g>
+<use xlink:href="#palm" transform="translate(144) scale(-1 1)"/>
+</g></svg>

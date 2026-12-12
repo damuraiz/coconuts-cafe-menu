@@ -1,4 +1,6 @@
-# Coconuts Café · Phuket
+# coconuts-cafe-menu
+
+Меню Coconuts Café на Пхукете. [Загрузить оригиналы фотографий](https://github.com/damuraiz/coconuts-cafe-menu/upload/main/originals) в папку [originals](originals/).
 
 Демонстрационное меню на английском и русском. Перед публикацией согласуйте с кафе блюда, состав, цены и фотографии.
 
